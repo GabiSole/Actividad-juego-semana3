@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Actividades Interactivas · Semana 3 · Herramientas para la Comunicación Social · IACC</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--g1:#78BE20;--g2:#3B6D11;--g3:#2A4E0A;--gp:#EAF4D3;--ga:#C8E6C9;--gm:#5EBD6E;--dk:#3C3C3C;--md:#6B6B6B;--lt:#F4F4F2;--bd:#D0D0CC;--wh:#FFFFFF}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--lt);color:var(--dk);min-height:100vh}
+.site-header{background:var(--g3);padding:2rem 2rem 1.75rem;position:relative;overflow:hidden}
+.site-header::before{content:'';position:absolute;width:260px;height:260px;border-radius:50%;background:var(--g1);opacity:.12;top:-80px;right:-60px}
+.site-header::after{content:'';position:absolute;width:160px;height:160px;border-radius:50%;background:#A8D850;opacity:.08;bottom:-50px;left:35%}
+.header-inner{max-width:980px;margin:0 auto;display:flex;align-items:flex-start;gap:1.25rem;position:relative;z-index:1}
+.logo-box{background:var(--g1);color:var(--wh);font-family:'Syne',sans-serif;font-weight:800;font-size:20px;letter-spacing:.5px;padding:10px 16px;border-radius:8px;flex-shrink:0;line-height:1}
+.logo-box small{display:block;font-size:9px;font-weight:400;opacity:.85;margin-top:3px}
+.hdr-text h1{font-family:'Syne',sans-serif;font-size:21px;font-weight:800;color:var(--wh);line-height:1.2}
+.hdr-text p{font-size:13px;color:var(--ga);margin-top:5px}
+.hdr-badge{display:inline-block;background:var(--g1);color:var(--g3);font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;margin-top:8px}
+.nav-strip{background:var(--wh);border-bottom:2.5px solid var(--g1);padding:.65rem 2rem;overflow-x:auto;white-space:nowrap;position:sticky;top:0;z-index:100}
+.nav-inner{display:inline-flex;gap:5px}
+.np{font-family:'Syne',sans-serif;font-size:11.5px;font-weight:600;padding:5px 13px;border-radius:999px;border:1.5px solid var(--bd);background:transparent;color:var(--md);cursor:pointer;transition:all .15s;white-space:nowrap}
+.np:hover{border-color:var(--g1);color:var(--g2)}.np.active{background:var(--g1);border-color:var(--g1);color:var(--g3)}
+.main{max-width:980px;margin:0 auto;padding:2rem}
+.act-panel{display:none;animation:fi .3s ease}.act-panel.active{display:block}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.act-header{display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem}
+.act-num{font-family:'Syne',sans-serif;font-weight:800;font-size:42px;color:var(--g1);line-height:1;min-width:52px}
+.act-meta h2{font-family:'Syne',sans-serif;font-size:19px;font-weight:700;color:var(--g2);line-height:1.2}
+.act-meta p{font-size:12px;color:var(--md);margin-top:3px}
+.act-badge{margin-left:auto;background:var(--gp);color:var(--g2);border:1px solid var(--ga);font-size:11px;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.card{background:var(--wh);border:1px solid var(--bd);border-radius:14px;padding:1.5rem;margin-bottom:1rem}
+.card-green{background:var(--gp);border-color:var(--ga)}
+.btn-p{font-family:'Syne',sans-serif;font-weight:700;font-size:13.5px;padding:9px 20px;border-radius:8px;background:var(--g1);color:var(--g3);border:none;cursor:pointer;transition:background .15s}
+.btn-p:hover{background:var(--g2);color:var(--wh)}
+.btn-o{font-family:'Syne',sans-serif;font-weight:600;font-size:13px;padding:8px 18px;border-radius:8px;background:transparent;color:var(--g2);border:1.5px solid var(--g2);cursor:pointer;transition:all .15s}
+.btn-o:hover{background:var(--g2);color:var(--wh)}
+.btn-r{font-family:'Syne',sans-serif;font-weight:700;font-size:12px;padding:7px 16px;border-radius:8px;background:var(--g2);color:var(--wh);border:none;cursor:pointer;transition:background .15s}
+.btn-r:hover{background:var(--g1);color:var(--g3)}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:1.25rem}
+.fb-ok{background:#e8f5e9;border:1px solid #a5d6a7;color:#2e7d32;padding:10px 14px;border-radius:8px;font-size:13px;margin-top:10px;display:none;line-height:1.5}
+.fb-er{background:#fff3e0;border:1px solid #ffcc80;color:#e65100;padding:10px 14px;border-radius:8px;font-size:13px;margin-top:10px;display:none;line-height:1.5}
+/* RULETA */
+.wheel-wrap{display:flex;flex-direction:column;align-items:center;gap:1.25rem}
+.wheel-result{font-family:'Syne',sans-serif;font-size:17px;font-weight:700;color:var(--g2);text-align:center;min-height:26px}
+/* VoF */
+.vf-prog{display:flex;gap:6px;margin-bottom:1.25rem}
+.vf-dot{width:28px;height:28px;border-radius:50%;background:var(--bd);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--md)}
+.vf-dot.ok{background:var(--g1);color:var(--g3)}.vf-dot.fail{background:#e57373;color:var(--wh)}
+.vf-stmt{font-family:'Syne',sans-serif;font-size:15px;font-weight:600;color:var(--dk);line-height:1.5;margin-bottom:1rem}
+.vf-btns{display:flex;gap:10px}
+.vf-btn{flex:1;padding:11px;border-radius:8px;font-family:'Syne',sans-serif;font-weight:700;font-size:14px;border:2px solid;cursor:pointer;transition:all .15s}
+.vf-t{background:transparent;border-color:var(--g1);color:var(--g2)}.vf-t:hover{background:var(--g1);color:var(--g3)}
+.vf-f{background:transparent;border-color:#e57373;color:#c62828}.vf-f:hover{background:#e57373;color:var(--wh)}
+/* DRAG DROP */
+.dd-layout{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.dd-item{background:var(--wh);border:2px solid var(--g1);border-radius:8px;padding:8px 12px;font-size:13px;font-weight:500;cursor:grab;margin-bottom:7px;user-select:none;transition:all .12s;color:var(--g2)}
+.dd-item:hover{background:var(--gp)}.dd-item.dragging{opacity:.35}
+.drop-zone{border:2px dashed var(--bd);border-radius:8px;padding:10px 12px;min-height:46px;margin-bottom:7px;transition:border-color .12s,background .12s;display:flex;flex-direction:column;gap:4px}
+.drop-zone.over{border-color:var(--g1);background:var(--gp)}
+.dz-label{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:var(--g2);margin-bottom:4px}
+.dd-col-title{font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--g2);margin-bottom:8px}
+/* SOPA */
+.ws-grid{display:inline-grid;gap:2px;background:var(--wh);border:2.5px solid var(--g1);border-radius:10px;padding:12px;user-select:none}
+.ws-cell{width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:700;font-size:13px;text-transform:uppercase;border-radius:4px;cursor:pointer;transition:background .08s;color:var(--dk)}
+.ws-cell:hover{background:var(--gp)}.ws-cell.sel{background:var(--ga);color:var(--g2)}.ws-cell.found{background:var(--g1);color:var(--g3)}
+.word-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:1rem}
+.word-tag{background:var(--bd);color:var(--md);font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px}
+.word-tag.found-tag{background:var(--g1);color:var(--g3);text-decoration:line-through}
+/* CLOZE */
+.cloze-item{background:var(--wh);border:1px solid var(--bd);border-radius:10px;padding:1rem 1.25rem;margin-bottom:10px;font-size:14.5px;line-height:1.9}
+.cloze-item input{border:none;border-bottom:2.5px solid var(--g1);font-family:'Syne',sans-serif;font-weight:700;font-size:14.5px;color:var(--g2);background:transparent;outline:none;padding:0 6px;min-width:130px;text-align:center}
+.cloze-item input.ck{border-bottom-color:var(--g2);background:var(--gp)}
+.cloze-item input.cw-err{border-bottom-color:#e57373;background:#ffebee;color:#c62828}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:1.25rem}
+.bw{background:var(--gp);border:1.5px solid var(--ga);color:var(--g2);font-family:'Syne',sans-serif;font-weight:600;font-size:13px;padding:5px 12px;border-radius:8px;cursor:pointer;transition:all .12s}
+.bw:hover{background:var(--g1);color:var(--g3)}.bw.used{opacity:.3;pointer-events:none;text-decoration:line-through}.bw.selected{outline:2.5px solid var(--g1)}
+/* MEMORIA */
+.mem-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:480px;margin:0 auto}
+.mc{height:88px;border-radius:10px;cursor:pointer;perspective:600px}
+.mc-inner{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .38s;border-radius:10px}
+.mc.flipped .mc-inner,.mc.matched .mc-inner{transform:rotateY(180deg)}
+.mc-front,.mc-back{position:absolute;inset:0;border-radius:10px;backface-visibility:hidden;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:700;font-size:11.5px;text-align:center;padding:6px;line-height:1.3}
+.mc-front{background:var(--g3);color:var(--g1);font-size:22px;border:3px solid var(--g1)}
+.mc-back{background:var(--g1);color:var(--g3);transform:rotateY(180deg);border:3px solid var(--g2)}
+.mc.matched .mc-back{background:var(--gm)}
+.mem-stats{display:flex;gap:1rem;justify-content:center;margin-bottom:1rem}
+.mem-stat{background:var(--gp);border:1px solid var(--ga);border-radius:8px;padding:8px 16px;text-align:center}
+.ms-lbl{font-size:11px;color:var(--md)}.ms-val{font-family:'Syne',sans-serif;font-weight:800;font-size:22px;color:var(--g2)}
+/* ORDENA */
+.sort-list{list-style:none}
+.sort-item{background:var(--wh);border:2px solid var(--bd);border-radius:10px;padding:11px 14px;margin-bottom:7px;display:flex;align-items:center;gap:10px;cursor:grab;transition:border-color .12s;font-size:13px}
+.sort-item:hover{border-color:var(--g1)}.sort-item.dragging-it{opacity:.3}
+.sort-handle{color:var(--bd);font-size:17px;cursor:grab}
+.sort-num{background:var(--g1);color:var(--g3);font-family:'Syne',sans-serif;font-weight:800;font-size:12px;width:27px;height:27px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sort-item.ok-s{border-color:var(--g1);background:var(--gp)}.sort-item.fail-s{border-color:#e57373;background:#ffebee}
+/* AHORCADO */
+.hw-word{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:1.25rem 0}
+.hw-letter{width:34px;height:40px;border-bottom:3px solid var(--g2);display:flex;align-items:flex-end;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:20px;color:var(--g2);padding-bottom:3px}
+.kbd{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;max-width:420px;margin:0 auto 1rem}
+.kbtn{width:34px;height:34px;border-radius:6px;border:1.5px solid var(--bd);background:var(--wh);font-family:'Syne',sans-serif;font-weight:700;font-size:12px;cursor:pointer;transition:all .1s;color:var(--dk)}
+.kbtn:hover:not(:disabled){border-color:var(--g1);color:var(--g2)}.kbtn:disabled{opacity:.3;cursor:default}
+.kbtn.hit{background:var(--g1);border-color:var(--g2);color:var(--g3)}.kbtn.miss{background:var(--lt);color:var(--md)}
+.lives{display:flex;justify-content:center;gap:6px;margin-bottom:.75rem}
+.life{width:13px;height:13px;border-radius:50%;background:var(--g1)}.life.lost{background:var(--bd)}
+.hm-hint{font-size:13px;color:var(--md);margin-bottom:.5rem;text-align:center}
+/* QUIZ RELOJ */
+.tq-q{font-family:'Syne',sans-serif;font-size:16px;font-weight:600;line-height:1.5;background:var(--gp);border-left:4px solid var(--g1);padding:1rem 1.25rem;border-radius:0 10px 10px 0;margin-bottom:1.25rem}
+.timer-ring{width:88px;height:88px;position:relative;margin:0 auto .75rem}
+.t-svg{transform:rotate(-90deg)}.t-bg{fill:none;stroke:var(--bd);stroke-width:8}.t-fill{fill:none;stroke:var(--g1);stroke-width:8;stroke-linecap:round;transition:stroke-dashoffset 1s linear,stroke .3s}
+.t-num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:25px;color:var(--g2)}
+.tq-opts{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.tq-opt{background:var(--wh);border:2px solid var(--bd);border-radius:10px;padding:11px 12px;font-size:13px;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:500;color:var(--dk);text-align:left;transition:all .13s}
+.tq-opt:hover:not(:disabled){border-color:var(--g1);background:var(--gp)}
+.tq-opt.tq-c{background:var(--g1);border-color:var(--g2);color:var(--g3)}.tq-opt.tq-w{background:#ffebee;border-color:#e57373;color:#c62828}.tq-opt:disabled{cursor:default}
+.tq-bar{display:flex;justify-content:space-between;font-size:13px;color:var(--md);margin-bottom:.75rem}.tq-bar strong{color:var(--g2)}
+.tq-nav{display:flex;gap:8px;justify-content:flex-end;margin-top:.75rem}
+.final-score{font-family:'Syne',sans-serif;font-size:54px;font-weight:800;color:var(--g1);line-height:1;margin:1.25rem 0 .5rem}
+.final-msg{font-size:14px;color:var(--md);max-width:460px;margin:0 auto 1.5rem;line-height:1.6}
+.site-footer{background:var(--g3);color:var(--ga);text-align:center;padding:1.5rem;font-size:12px;margin-top:3rem}
+.site-footer strong{color:var(--g1)}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo-box">IACC<small>Instituto Profesional</small></div>
+    <div class="hdr-text">
+      <h1>Herramientas para la Comunicación Social</h1>
+      <p>Actividades interactivas · Semana 3 · Comunicación escrita efectiva</p>
+      <span class="hdr-badge">Semana 3 · IACC (2022)</span>
+    </div>
+  </div>
+</header>
+<nav class="nav-strip"><div class="nav-inner" id="nav-inner"></div></nav>
+<main class="main" id="main-panels"></main>
+<footer class="site-footer"><strong>IACC Instituto Profesional</strong> · Herramientas para la Comunicación Social · Semana 3 · Material de uso pedagógico · IACC (2022)</footer>
+<script>
+const ACTS=[
+  {id:'ruleta',  title:'Ruleta de conceptos',    badge:'Comunicación escrita · S3'},
+  {id:'vof',     title:'Verdadero o Falso',       badge:'Evaluativo · S3'},
+  {id:'dragdrop',title:'Clasifica el concepto',   badge:'Etapas escritura · S3'},
+  {id:'sopa',    title:'Sopa de letras',          badge:'Palabras clave · S3'},
+  {id:'cloze',   title:'Completa la oración',     badge:'Comprensión · S3'},
+  {id:'memoria', title:'Juego de memoria',        badge:'Pares · Definiciones S3'},
+  {id:'orden',   title:'Ordena las etapas',       badge:'Proceso escritura · S3'},
+  {id:'ahorcado',title:'Ahorcado comunicacional', badge:'Vocabulario · S3'},
+  {id:'reloj',   title:'Quiz contrarreloj',       badge:'Repaso global · S3'},
+];
+const navEl=document.getElementById('nav-inner'),mainEl=document.getElementById('main-panels');
+ACTS.forEach((a,i)=>{
+  const pill=document.createElement('button');
+  pill.className='np'+(i===0?' active':'');
+  pill.textContent=`${i+1}. ${a.title}`;
+  pill.onclick=()=>{
+    document.querySelectorAll('.np').forEach(p=>p.classList.remove('active'));
+    document.querySelectorAll('.act-panel').forEach(p=>p.classList.remove('active'));
+    pill.classList.add('active');
+    document.getElementById('p-'+a.id).classList.add('active');
+    pill.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
+  };
+  navEl.appendChild(pill);
+  const panel=document.createElement('div');
+  panel.id='p-'+a.id;panel.className='act-panel'+(i===0?' active':'');
+  panel.innerHTML=`<div class="act-header"><div class="act-num">${String(i+1).padStart(2,'0')}</div><div class="act-meta"><h2>${a.title}</h2><p>Semana 3 · Comunicación escrita efectiva · IACC (2022)</p></div><span class="act-badge">${a.badge}</span></div><div id="c-${a.id}"></div>`;
+  mainEl.appendChild(panel);
+});
+
+/* ══ ACT 1 RULETA ══ */
+(function(){
+  const items=[
+    {t:'Escritura',d:'"Plasmar sobre un soporte una serie de signos gráficos" (Harari, 2015, p. 31).'},
+    {t:'Coherencia',d:'Un texto es coherente cuando sus ideas guardan "una relación lógica y consecuente con una posición" (Pazos Jiménez, 2014, p. 54).'},
+    {t:'Cohesión',d:'"Acción y efecto de reunirse o adherirse las cosas entre sí", que en gramática permite estructurar correctamente las oraciones (RAE, en IACC, 2022).'},
+    {t:'Redacción',d:'Acto de plasmar ideas, sentimientos o pensamientos sustentado en dos pilares: conocimiento del tema y uso correcto de la lengua (IACC, 2022).'},
+    {t:'Planificación',d:'"Elección del tipo de lenguaje que utilizaremos según el receptor al que vaya dirigido y la selección de ideas" (Machado Mateos, 2020, p. 47).'},
+    {t:'Revisión',d:'Etapa de relectura para cerciorarse de que el texto puede ser comprendido de acuerdo con lo que realmente se quiere transmitir (IACC, 2022).'},
+    {t:'Contenido',d:'Elemento del mensaje escrito que constituye lo esencial del texto: las ideas o pensamientos que lo sostienen (Pazos Jiménez, 2014).'},
+    {t:'Selección de información',d:'Etapa previa en la que se reflexiona sobre qué información entregar, organizando el mensaje en contenido, forma y estilo (IACC, 2022).'},
+  ];
+  const colors=['#78BE20','#3B6D11','#5EBD6E','#A8D850','#2A4E0A','#C8E6C9','#0D9B8A','#1B3A5C'];
+  let angle=0,spinning=false;
+  document.getElementById('c-ruleta').innerHTML=`<div class="card"><p style="font-size:13px;color:#6B6B6B;margin-bottom:1.25rem">Gira la ruleta para obtener un concepto clave de Semana 3 y reflexiona sobre su aplicación en la comunicación escrita.</p><div class="wheel-wrap"><canvas id="wc" width="300" height="300" style="border-radius:50%;border:4px solid #3B6D11"></canvas><button class="btn-p" id="spin-btn">¡Girar!</button><div class="wheel-result" id="wr">Gira la ruleta para obtener un concepto</div><div class="card card-green" id="wd" style="display:none;max-width:440px;font-size:13.5px;color:#3B6D11;line-height:1.6"></div></div></div>`;
+  const cv=document.getElementById('wc'),ctx=cv.getContext('2d'),R=140,cx=150,cy=150;
+  function draw(rot){ctx.clearRect(0,0,300,300);const arc=(Math.PI*2)/items.length;items.forEach((it,i)=>{const s=rot+i*arc;ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,R,s,s+arc);ctx.fillStyle=colors[i];ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();ctx.save();ctx.translate(cx,cy);ctx.rotate(s+arc/2);ctx.textAlign='right';ctx.fillStyle=i%2===0?'#2A4E0A':'#fff';ctx.font='bold 9.5px Syne,sans-serif';ctx.fillText(it.t,R-8,4);ctx.restore();});ctx.beginPath();ctx.arc(cx,cy,16,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();ctx.strokeStyle='#3B6D11';ctx.lineWidth=3;ctx.stroke();ctx.beginPath();ctx.moveTo(cx+R-10,cy-9);ctx.lineTo(cx+R+18,cy);ctx.lineTo(cx+R-10,cy+9);ctx.closePath();ctx.fillStyle='#3C3C3C';ctx.fill();}
+  draw(angle);
+  document.getElementById('spin-btn').onclick=()=>{if(spinning)return;spinning=true;document.getElementById('wd').style.display='none';const extra=(Math.PI*2)*(5+Math.random()*5),dur=3000,start=performance.now(),sa=angle;function tick(now){const el=Math.min((now-start)/dur,1),ease=1-Math.pow(1-el,3);angle=sa+extra*ease;draw(angle);if(el<1){requestAnimationFrame(tick);}else{spinning=false;const arc=(Math.PI*2)/items.length,norm=((angle%(Math.PI*2))+(Math.PI*2))%(Math.PI*2),idx=Math.floor((Math.PI*2-norm)/arc)%items.length,hit=items[(idx+items.length)%items.length];document.getElementById('wr').textContent='→ '+hit.t;const wd=document.getElementById('wd');wd.style.display='block';wd.innerHTML=`<strong style="color:#3B6D11">${hit.t}:</strong> ${hit.d}`;}}requestAnimationFrame(tick);};
+})();
+
+/* ══ ACT 2 VoF ══ */
+(function(){
+  const qs=[
+    {s:'Para Harari (2015), la escritura es la representación material del habla y adquiere "forma permanente e inalterable" sobre un soporte físico.',ans:true,exp:'Verdadero. IACC (2022, p. 7) recoge la definición de Harari (2015, p. 11) que subraya la perdurabilidad e inalterabilidad del texto escrito.'},
+    {s:'La coherencia textual permite enmarcar el texto dentro de un eje espacio-temporal y evitar reiteraciones.',ans:false,exp:'Falso. Esa función corresponde a la cohesión. La coherencia, en cambio, es la relación lógica y consecuente entre las ideas del texto (Pazos Jiménez, 2014, p. 54).'},
+    {s:'Para Machado Mateos (2020), la planificación de un texto se refiere a la elección del tipo de lenguaje según el receptor y la selección de ideas.',ans:true,exp:'Verdadero. Machado Mateos (2020, p. 47) define la planificación exactamente en esos términos.'},
+    {s:'Los tres elementos que organizan un mensaje textual son: contenido, forma y redacción.',ans:false,exp:'Falso. Los tres elementos son contenido, forma y estilo, según Pazos Jiménez (2014) citado en IACC (2022, p. 10).'},
+    {s:'Para Pazos Jiménez (2014), la clave de la comunicación consiste en lograr que el receptor emita la reacción prevista por el emisor.',ans:true,exp:'Verdadero. Pazos Jiménez (2014, p. 14) señala que "la clave de la comunicación consiste en visualizar esta diferencia, cuando se transmite una idea y se logra provocar en el receptor la reacción prevista por el emisor".'},
+    {s:'El corrector ortográfico de Microsoft Word puede identificar todos los errores ortográficos y gramaticales de un texto.',ans:false,exp:'Falso. El material indica que el corrector "se guía por patrones predeterminados, por lo que no será capaz de identificar todos los errores" (IACC, 2022, p. 17).'},
+  ];
+  let cur=0,results=new Array(qs.length).fill(null);
+  document.getElementById('c-vof').innerHTML=`<div class="card"><div class="vf-prog" id="vf-prog"></div><div class="card card-green" style="padding:1.25rem"><div class="vf-stmt" id="vf-stmt"></div><div class="vf-btns"><button class="vf-btn vf-t" onclick="vfAns(true)">✓ Verdadero</button><button class="vf-btn vf-f" onclick="vfAns(false)">✗ Falso</button></div><div class="fb-ok" id="vf-ok"></div><div class="fb-er" id="vf-er"></div></div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:1rem"><span style="font-size:13px;color:#6B6B6B">Pregunta <strong id="vf-n">1</strong> de ${qs.length}</span><button class="btn-r" onclick="vfReset()">Reiniciar</button></div></div>`;
+  function renderVF(){document.getElementById('vf-stmt').textContent=qs[cur].s;document.getElementById('vf-n').textContent=cur+1;document.getElementById('vf-ok').style.display='none';document.getElementById('vf-er').style.display='none';document.getElementById('vf-prog').innerHTML=qs.map((_,i)=>{let c='vf-dot';if(results[i]===true)c+=' ok';if(results[i]===false)c+=' fail';return`<div class="${c}">${i+1}</div>`;}).join('');document.querySelectorAll('.vf-btn').forEach(b=>b.disabled=results[cur]!==null);}
+  window.vfAns=ans=>{const q=qs[cur],ok=ans===q.ans;results[cur]=ok;if(ok){document.getElementById('vf-ok').textContent='✓ Correcto. '+q.exp;document.getElementById('vf-ok').style.display='block';}else{document.getElementById('vf-er').textContent='✗ Incorrecto. '+q.exp;document.getElementById('vf-er').style.display='block';}document.querySelectorAll('.vf-btn').forEach(b=>b.disabled=true);renderVF();if(cur<qs.length-1)setTimeout(()=>{cur++;renderVF();},1900);};
+  window.vfReset=()=>{cur=0;results.fill(null);renderVF();};renderVF();
+})();
+
+/* ══ ACT 3 DRAG DROP ══ */
+(function(){
+  const items=[
+    {t:'Reflexionar sobre qué información se requiere entregar',    cat:'Selección'},
+    {t:'Identificar los tres elementos del mensaje: contenido, forma y estilo', cat:'Selección'},
+    {t:'Elegir el tipo de lenguaje según el receptor',             cat:'Planificación'},
+    {t:'Definir qué va al principio, el cuerpo y la conclusión',   cat:'Planificación'},
+    {t:'Organizar lógicamente palabras, frases y párrafos',        cat:'Redacción'},
+    {t:'Aplicar reglas de ortografía y gramática',                 cat:'Redacción'},
+    {t:'Responder: ¿Se expresan todas las ideas correctamente?',   cat:'Revisión'},
+    {t:'Volver a redactar si existen párrafos ambiguos',           cat:'Revisión'},
+  ];
+  const cats=['Selección','Planificación','Redacción','Revisión'],placements={};
+  document.getElementById('c-dragdrop').innerHTML=`<div class="card"><p style="font-size:13px;color:#6B6B6B;margin-bottom:1.25rem">Arrastra cada acción a la etapa del proceso de escritura que le corresponde (IACC, 2022, pp. 10–12).</p><div class="dd-layout" style="grid-template-columns:1fr 1fr"><div><div class="dd-col-title">Acciones</div><div id="dd-pool">${items.map((_,i)=>`<div class="dd-item" draggable="true" data-id="${i}">${items[i].t}</div>`).join('')}</div></div><div><div class="dd-col-title">Etapas</div>${cats.map(cat=>`<div class="drop-zone" data-cat="${cat}"><div class="dz-label">${cat}</div></div>`).join('')}</div></div><div class="btn-row"><button class="btn-p" onclick="ddVer()">Verificar</button><button class="btn-r" onclick="ddRst()">Reiniciar</button></div><div class="fb-ok" id="dd-ok">¡Clasificación correcta! Dominas las cuatro etapas del proceso de escritura.</div><div class="fb-er" id="dd-er"></div></div>`;
+  let drag=null;
+  document.querySelectorAll('.dd-item').forEach(d=>{d.addEventListener('dragstart',()=>{drag=d;d.classList.add('dragging');});d.addEventListener('dragend',()=>{drag=null;document.querySelectorAll('.dd-item').forEach(x=>x.classList.remove('dragging'));});});
+  document.querySelectorAll('.drop-zone').forEach(z=>{z.addEventListener('dragover',e=>{e.preventDefault();z.classList.add('over');});z.addEventListener('dragleave',()=>z.classList.remove('over'));z.addEventListener('drop',e=>{e.preventDefault();z.classList.remove('over');if(drag){z.appendChild(drag);placements[drag.dataset.id]=z.dataset.cat;}});});
+  window.ddVer=()=>{let wrong=0;document.querySelectorAll('.dd-item').forEach(d=>{if((placements[d.dataset.id]||'')!==items[+d.dataset.id].cat)wrong++;});if(wrong===0){document.getElementById('dd-ok').style.display='block';document.getElementById('dd-er').style.display='none';}else{document.getElementById('dd-ok').style.display='none';document.getElementById('dd-er').textContent=`Hay ${wrong} acción(es) en la etapa incorrecta. Revisa las etapas de la escritura en Semana 3.`;document.getElementById('dd-er').style.display='block';}};
+  window.ddRst=()=>{const p=document.getElementById('dd-pool');document.querySelectorAll('.dd-item').forEach(d=>p.appendChild(d));Object.keys(placements).forEach(k=>delete placements[k]);document.getElementById('dd-ok').style.display='none';document.getElementById('dd-er').style.display='none';};
+})();
+
+/* ══ ACT 4 SOPA ══ */
+(function(){
+  const words=['COHERENCIA','COHESION','REDACCION','REVISION','ESTILO','CONTENIDO','FORMA','SINONIMOS'];
+  const ROWS=11,COLS=14;let g=Array.from({length:ROWS},()=>Array(COLS).fill(''));
+  const wp={},found=new Set(),L='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  function place(word){const dirs=[{dr:0,dc:1},{dr:1,dc:0},{dr:1,dc:1}];for(let t=0;t<300;t++){const d=dirs[Math.floor(Math.random()*dirs.length)];const maxR=ROWS-d.dr*(word.length-1)-1,maxC=COLS-d.dc*(word.length-1)-1;if(maxR<0||maxC<0)continue;const r=Math.floor(Math.random()*(maxR+1)),c=Math.floor(Math.random()*(maxC+1));let ok=true;for(let i=0;i<word.length;i++){const nr=r+d.dr*i,nc=c+d.dc*i;if(g[nr][nc]&&g[nr][nc]!==word[i]){ok=false;break;}}if(ok){const cells=[];for(let i=0;i<word.length;i++){const nr=r+d.dr*i,nc=c+d.dc*i;g[nr][nc]=word[i];cells.push(`${nr}-${nc}`);}wp[word]=cells;return true;}}return false;}
+  words.forEach(w=>place(w));
+  for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++)if(!g[r][c])g[r][c]=L[Math.floor(Math.random()*L.length)];
+  let sel=new Set(),selStart=null,selecting=false;
+  document.getElementById('c-sopa').innerHTML=`<div class="card"><p style="font-size:13px;color:#6B6B6B;margin-bottom:1rem">Encuentra las 8 palabras clave de Semana 3. Clic en la primera letra y arrastra hasta la última.</p><div style="overflow-x:auto"><div class="ws-grid" style="grid-template-columns:repeat(${COLS},28px)" id="wsg"></div></div><div class="word-list" id="wl">${words.map(w=>`<span class="word-tag" id="wt-${w}">${w}</span>`).join('')}</div><div style="margin-top:1rem"><button class="btn-r" onclick="wsRst()">Reiniciar</button></div></div>`;
+  const wsg=document.getElementById('wsg');
+  for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){const cell=document.createElement('div');cell.className='ws-cell';cell.textContent=g[r][c];cell.dataset.r=r;cell.dataset.c=c;cell.addEventListener('mousedown',e=>{selecting=true;selStart={r,c};sel.clear();sel.add(`${r}-${c}`);rSel();e.preventDefault();});cell.addEventListener('mouseenter',()=>{if(selecting){bLine(selStart,{r,c});rSel();}});cell.addEventListener('mouseup',()=>{if(selecting){selecting=false;chkSel();}});wsg.appendChild(cell);}
+  document.addEventListener('mouseup',()=>{if(selecting){selecting=false;sel.clear();rSel();}});
+  function bLine(a,b){sel.clear();const dr=Math.sign(b.r-a.r),dc=Math.sign(b.c-a.c);let r=a.r,c=a.c;while(true){sel.add(`${r}-${c}`);if(r===b.r&&c===b.c)break;r+=dr;c+=dc;if(r<0||r>=ROWS||c<0||c>=COLS)break;}}
+  function rSel(){document.querySelectorAll('.ws-cell').forEach(cell=>{const key=`${cell.dataset.r}-${cell.dataset.c}`;const isF=[...found].some(w=>wp[w]?.includes(key));cell.className='ws-cell'+(isF?' found':sel.has(key)?' sel':'');});}
+  function chkSel(){const arr=[...sel];for(const w of words){if(found.has(w))continue;const pos=wp[w];if(pos&&pos.length===arr.length&&pos.every(p=>arr.includes(p))){found.add(w);document.getElementById('wt-'+w).classList.add('found-tag');break;}}sel.clear();rSel();}
+  window.wsRst=()=>{found.clear();sel.clear();document.querySelectorAll('.word-tag').forEach(t=>t.classList.remove('found-tag'));rSel();};
+})();
+
+/* ══ ACT 5 CLOZE ══ */
+(function(){
+  const ss=[
+    {parts:['Para Harari (2015), la escritura es la "representación material del habla" que adquiere forma ','', ' e inalterable sobre un soporte físico.'],ans:'permanente'},
+    {parts:['Un texto es coherente cuando sus ideas guardan una relación lógica y ','', ' con una posición (Pazos Jiménez, 2014, p. 54).'],ans:'consecuente'},
+    {parts:['La planificación de un texto se refiere a la elección del tipo de ','', ' que se utilizará según el receptor (Machado Mateos, 2020).'],ans:'lenguaje'},
+    {parts:['Para poder redactar es necesario dominar el conjunto de normas y reglas para hablar y escribir correctamente una lengua, permitiendo con ello ','', ' y cohesión del texto.'],ans:'coherencia'},
+    {parts:['La cohesión permite enmarcar el texto dentro de un eje espacio-temporal y evitar ','', ' en el mismo (IACC, 2022, p. 14).'],ans:'reiteraciones'},
+  ];
+  const bank=[...ss.map(s=>s.ans)].sort(()=>Math.random()-.5);
+  let selW=null,used=new Set();
+  document.getElementById('c-cloze').innerHTML=`<div class="card"><p style="font-size:13px;color:#6B6B6B;margin-bottom:.75rem">Selecciona una palabra del banco y luego haz clic en el espacio correspondiente.</p><div class="bank">${bank.map(w=>`<button class="bw" id="bw-${w}" onclick="bwSel('${w}')">${w}</button>`).join('')}</div><div id="cloze-items">${ss.map((s,i)=>`<div class="cloze-item">${s.parts[0]}<input id="ci-${i}" type="text" placeholder="___" readonly onclick="ciFill(${i})">${s.parts.slice(1).join('')}</div>`).join('')}</div><div class="btn-row"><button class="btn-p" onclick="clozeVer()">Verificar</button><button class="btn-r" onclick="clozeRst()">Limpiar</button></div><div class="fb-ok" id="cloze-ok">¡Correcto! Todas las oraciones están completadas con precisión.</div><div class="fb-er" id="cloze-er"></div></div>`;
+  window.bwSel=w=>{if(used.has(w))return;document.querySelectorAll('.bw').forEach(b=>b.classList.remove('selected'));document.getElementById('bw-'+w).classList.add('selected');selW=w;};
+  window.ciFill=i=>{if(!selW)return;const inp=document.getElementById('ci-'+i);const old=inp.value;if(old){used.delete(old);const bo=document.getElementById('bw-'+old);if(bo)bo.classList.remove('used');}inp.value=selW;used.add(selW);document.getElementById('bw-'+selW).classList.add('used');selW=null;document.querySelectorAll('.bw').forEach(b=>b.classList.remove('selected'));};
+  window.clozeVer=()=>{let wrong=0;ss.forEach((s,i)=>{const inp=document.getElementById('ci-'+i);inp.classList.remove('ck','cw-err');if(inp.value.toLowerCase()===s.ans.toLowerCase())inp.classList.add('ck');else{inp.classList.add('cw-err');wrong++;}});if(wrong===0){document.getElementById('cloze-ok').style.display='block';document.getElementById('cloze-er').style.display='none';}else{document.getElementById('cloze-ok').style.display='none';document.getElementById('cloze-er').textContent=`Hay ${wrong} respuesta(s) incorrecta(s). Revisa el material de Semana 3.`;document.getElementById('cloze-er').style.display='block';}};
+  window.clozeRst=()=>{ss.forEach((_,i)=>{const inp=document.getElementById('ci-'+i);inp.value='';inp.classList.remove('ck','cw-err');});used.clear();selW=null;document.querySelectorAll('.bw').forEach(b=>{b.classList.remove('used','selected');});document.getElementById('cloze-ok').style.display='none';document.getElementById('cloze-er').style.display='none';};
+})();
+
+/* ══ ACT 6 MEMORIA ══ */
+(function(){
+  const pairs=[
+    ['Contenido','Lo esencial del texto: ideas o pensamientos que lo sostienen'],
+    ['Forma','Modo en que se ordenan las palabras para construir oraciones'],
+    ['Estilo','Modo particular con que el autor escribe para un determinado receptor'],
+    ['Coherencia','Relación lógica y consecuente entre las ideas de un texto'],
+    ['Cohesión','Correcta estructuración de oraciones para que sean comprendidas por el lector'],
+    ['RAE','Institución cultural dedicada a la regularización lingüística hispanohablante'],
+    ['Word Reference','Sitio web que permite encontrar sinónimos, antónimos y conjugaciones verbales'],
+    ['Fundéu','Sitio español de actualización sobre el correcto uso de la lengua castellana'],
+  ];
+  const cards=[];pairs.forEach(([t,d])=>{cards.push({text:t,pair:d});cards.push({text:d,pair:t});});
+  for(let i=cards.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[cards[i],cards[j]]=[cards[j],cards[i]];}
+  let moves=0,matches=0,flipped=[],locked=false;
+  document.getElementById('c-memoria').innerHTML=`<div class="card"><div class="mem-stats"><div class="mem-stat"><div class="ms-lbl">Movimientos</div><div class="ms-val" id="mm">0</div></div><div class="mem-stat"><div class="ms-lbl">Pares encontrados</div><div class="ms-val" id="mp">0/8</div></div></div><div class="mem-grid" id="memg"></div><div style="text-align:center;margin-top:1.5rem"><button class="btn-r" onclick="memRst()">Reiniciar</button></div></div>`;
+  function renderMem(){const g=document.getElementById('memg');g.innerHTML='';cards.forEach((card,i)=>{const d=document.createElement('div');d.className='mc';d.innerHTML=`<div class="mc-inner"><div class="mc-front">?</div><div class="mc-back">${card.text}</div></div>`;d.addEventListener('click',()=>memFlip(i));g.appendChild(d);});}
+  function memFlip(i){if(locked)return;const cs=document.querySelectorAll('.mc'),c=cs[i];if(c.classList.contains('flipped')||c.classList.contains('matched'))return;c.classList.add('flipped');flipped.push(i);if(flipped.length===2){locked=true;moves++;document.getElementById('mm').textContent=moves;const[a,b]=flipped;if(cards[a].pair===cards[b].text||cards[b].pair===cards[a].text){matches++;document.getElementById('mp').textContent=`${matches}/8`;cs[a].classList.add('matched');cs[b].classList.add('matched');flipped=[];locked=false;}else{setTimeout(()=>{cs[a].classList.remove('flipped');cs[b].classList.remove('flipped');flipped=[];locked=false;},1000);}}}
+  window.memRst=()=>{moves=0;matches=0;flipped=[];locked=false;for(let i=cards.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[cards[i],cards[j]]=[cards[j],cards[i]];}document.getElementById('mm').textContent=0;document.getElementById('mp').textContent='0/8';renderMem();};renderMem();
+})();
+
+/* ══ ACT 7 ORDENA ══ */
+(function(){
+  const correct=[
+    'Selección de información: reflexionar sobre qué se quiere comunicar',
+    'Identificar contenido, forma y estilo del mensaje',
+    'Planificación: elegir el tipo de lenguaje según el receptor',
+    'Definir qué va al principio, el cuerpo y la conclusión del texto',
+    'Redacción: organizar lógicamente palabras, frases y párrafos',
+    'Aplicar reglas de ortografía y gramática durante la escritura',
+    'Revisión: releer el texto para verificar que se entiende el mensaje',
+    'Corregir y volver a redactar si existen ideas ambiguas o incorrectas',
+  ];
+  let cur=[...correct].sort(()=>Math.random()-.5),dragSrc=null;
+  document.getElementById('c-orden').innerHTML=`<div class="card"><p style="font-size:13px;color:#6B6B6B;margin-bottom:4px">Ordena las 8 acciones según las <strong>etapas del proceso de escritura</strong> presentadas en Semana 3 (IACC, 2022, pp. 10–12).</p><p style="font-size:12px;color:#6B6B6B;margin-bottom:1rem">Arrastra los ítems para reordenarlos.</p><ul class="sort-list" id="sl"></ul><div class="btn-row"><button class="btn-p" onclick="sortVer()">Verificar orden</button><button class="btn-r" onclick="sortRst()">Reiniciar</button></div><div class="fb-ok" id="sort-ok">¡Orden correcto! Has secuenciado con exactitud el proceso de escritura efectiva.</div><div class="fb-er" id="sort-er"></div></div>`;
+  function renderSort(){const list=document.getElementById('sl');list.innerHTML='';cur.forEach((item,i)=>{const li=document.createElement('li');li.className='sort-item';li.draggable=true;li.innerHTML=`<span class="sort-handle">⣿</span><span class="sort-num">${i+1}</span>${item}`;li.addEventListener('dragstart',()=>{dragSrc=i;li.classList.add('dragging-it');});li.addEventListener('dragend',()=>li.classList.remove('dragging-it'));li.addEventListener('dragover',e=>e.preventDefault());li.addEventListener('drop',()=>{const t=cur[dragSrc];cur[dragSrc]=cur[i];cur[i]=t;renderSort();});list.appendChild(li);});}
+  window.sortVer=()=>{const its=document.querySelectorAll('.sort-item');let wrong=0;cur.forEach((item,i)=>{its[i].classList.remove('ok-s','fail-s');if(item===correct[i])its[i].classList.add('ok-s');else{its[i].classList.add('fail-s');wrong++;}});if(wrong===0){document.getElementById('sort-ok').style.display='block';document.getElementById('sort-er').style.display='none';}else{document.getElementById('sort-ok').style.display='none';document.getElementById('sort-er').textContent=`${wrong} elemento(s) fuera de posición. Revisa las etapas de escritura de Semana 3.`;document.getElementById('sort-er').style.display='block';}};
+  window.sortRst=()=>{cur=[...correct].sort(()=>Math.random()-.5);document.getElementById('sort-ok').style.display='none';document.getElementById('sort-er').style.display='none';renderSort();};renderSort();
+})();
+
+/* ══ ACT 8 AHORCADO ══ */
+(function(){
+  const bank=[
+    {w:'COHERENCIA',  h:'Relación lógica y consecuente entre las ideas de un texto (Pazos Jiménez, 2014).'},
+    {w:'COHESION',    h:'Permite enmarcar el texto en un eje espacio-temporal y evitar reiteraciones (RAE).'},
+    {w:'REDACCION',   h:'Acto de plasmar ideas apoyado en conocimiento del tema y uso correcto de la lengua.'},
+    {w:'REVISION',    h:'Etapa de relectura para verificar que el texto transmite lo que se quiere comunicar.'},
+    {w:'PLANIFICACION',h:'Elección del tipo de lenguaje y selección de ideas antes de redactar (Machado Mateos, 2020).'},
+    {w:'SINONIMOS',   h:'Herramienta de Word que permite evitar la reiteración excesiva de palabras.'},
+    {w:'ORTOGRAFIA',  h:'Conjunto de normas para escribir correctamente una lengua, cuya revisión es fundamental.'},
+  ];
+  const MAX=6;let wo,guessed,errors,finished;
+  function pick(){wo=bank[Math.floor(Math.random()*bank.length)];guessed=new Set();errors=0;finished=false;}
+  pick();
+  document.getElementById('c-ahorcado').innerHTML=`<div class="card"><p class="hm-hint" id="hm-hint"></p><div class="lives" id="hm-lives"></div><div style="text-align:center;font-size:12px;color:#6B6B6B;margin-bottom:.5rem" id="hm-fig"></div><div class="hw-word" id="hm-word"></div><div class="kbd" id="hm-kbd"></div><div class="fb-ok" id="hm-ok"></div><div class="fb-er" id="hm-er"></div><div style="text-align:center;margin-top:1rem"><button class="btn-r" onclick="hmRst()">Nueva palabra</button></div></div>`;
+  function renderHM(){document.getElementById('hm-hint').textContent='Pista: '+wo.h;const figs=['😶','😟','😧','😨','😰','😱','💀'];document.getElementById('hm-fig').textContent=figs[Math.min(errors,figs.length-1)]+` — ${errors}/${MAX} errores`;document.getElementById('hm-lives').innerHTML=Array.from({length:MAX},(_,i)=>`<div class="life${i<errors?' lost':''}"></div>`).join('');document.getElementById('hm-word').innerHTML=wo.w.split('').map(ch=>`<div class="hw-letter">${guessed.has(ch)?ch:''}</div>`).join('');const alpha='ABCDEFGHIJKLMNOPQRSTUVWXYZ';document.getElementById('hm-kbd').innerHTML=alpha.split('').map(ch=>{const hit=guessed.has(ch)&&wo.w.includes(ch),miss=guessed.has(ch)&&!wo.w.includes(ch);return`<button class="kbtn${hit?' hit':miss?' miss':''}" ${guessed.has(ch)||finished?'disabled':''} onclick="hmGuess('${ch}')">${ch}</button>`;}).join('');const won=wo.w.split('').every(c=>guessed.has(c)),lost=errors>=MAX;document.getElementById('hm-ok').style.display=won?'block':'none';document.getElementById('hm-ok').textContent=`¡Correcto! La palabra es: ${wo.w}`;document.getElementById('hm-er').style.display=lost?'block':'none';document.getElementById('hm-er').textContent=`Agotaste los intentos. La palabra era: ${wo.w}`;if(won||lost)finished=true;}
+  window.hmGuess=ch=>{guessed.add(ch);if(!wo.w.includes(ch))errors++;renderHM();};
+  window.hmRst=()=>{pick();renderHM();};renderHM();
+})();
+
+/* ══ ACT 9 QUIZ RELOJ ══ */
+(function(){
+  const qs=[
+    {q:'Para Harari (2015), la escritura es:',opts:['Un proceso cognitivo de pensamiento lógico','La representación material del habla, huella permanente sobre un soporte físico','Una forma de comunicación exclusivamente oral','Un sistema de señales sin soporte físico'],ans:1},
+    {q:'¿Cuáles son los tres elementos que organizan un mensaje textual según Pazos Jiménez (2014)?',opts:['Introducción, desarrollo y conclusión','Emisor, receptor y canal','Contenido, forma y estilo','Coherencia, cohesión y redacción'],ans:2},
+    {q:'La planificación de un texto, según Machado Mateos (2020), se refiere a:',opts:['Revisar ortografía y gramática del escrito','La elección del lenguaje según el receptor y la selección de ideas','Redactar un borrador sin reglas establecidas','Definir el corrector ortográfico a utilizar'],ans:1},
+    {q:'¿Qué ocurre si un texto posee cohesión pero no coherencia?',opts:['El texto será más extenso de lo necesario','El texto tendrá errores ortográficos','El texto será incomprensible porque el tópico se desvirtúa','El texto carecerá de sinónimos'],ans:2},
+    {q:'¿Qué función cumple la herramienta "Sinónimos" de Microsoft Word?',opts:['Corregir errores gramaticales automáticamente','Evitar la reiteración excesiva de palabras en el texto','Buscar y reemplazar todas las palabras del documento','Traducir el texto a otro idioma'],ans:1},
+    {q:'¿Qué limitación tiene el corrector ortográfico de Word según IACC (2022)?',opts:['Solo funciona en idioma inglés','No puede abrir documentos con muchos párrafos','Se guía por patrones predeterminados y no detecta todos los errores','Requiere conexión a Internet permanente'],ans:2},
+    {q:'La RAE es definida en el material de Semana 3 como:',opts:['Un software para el procesamiento de textos','Una institución cultural dedicada a la regularización lingüística hispanohablante','Un diccionario de sinónimos en línea','Un corrector ortográfico automático'],ans:1},
+    {q:'Para Pazos Jiménez (2014), ¿qué significa que un texto sea coherente?',opts:['Que tiene muchos sinónimos y no repite palabras','Que sus ideas guardan una relación lógica y consecuente con una posición','Que está correctamente conectado mediante signos de puntuación','Que el emisor y receptor comparten el mismo código lingüístico'],ans:1},
+    {q:'¿Qué pregunta corresponde a la etapa de REVISIÓN del proceso de escritura?',opts:['¿A quién va dirigido el texto?','¿Cuál es el estilo del autor?','¿Se expresan todas las ideas correctamente?','¿Qué tipo de lenguaje utilizaré?'],ans:2},
+    {q:'Según IACC (2022), la cohesión en gramática permite:',opts:['Seleccionar la información que se desea transmitir','Planificar el tipo de lenguaje según el receptor','Lograr una correcta estructuración de oraciones comprensibles para el lector','Definir el estilo del texto según el contexto'],ans:2},
+  ];
+  const TIME=20;let cur=0,score=0,timeLeft=TIME,timer=null,answered=false;
+  document.getElementById('c-reloj').innerHTML=`<div class="card"><div class="tq-bar"><span>Pregunta <strong id="tq-n">1</strong> de ${qs.length}</span><span>Puntaje: <strong id="tq-s">0</strong> / <strong>${qs.length}</strong></span></div><div class="timer-ring"><svg class="t-svg" width="88" height="88" viewBox="0 0 88 88"><circle class="t-bg" cx="44" cy="44" r="36"/><circle class="t-fill" id="tq-ring" cx="44" cy="44" r="36" stroke-dasharray="226.19" stroke-dashoffset="0"/></svg><div class="t-num" id="tq-t">20</div></div><div class="tq-q" id="tq-q"></div><div class="tq-opts" id="tq-opts"></div><div class="fb-ok" id="tq-ok"></div><div class="fb-er" id="tq-er"></div><div class="tq-nav"><button class="btn-p" id="tq-next" onclick="tqNext()" disabled>Siguiente →</button></div><div id="tq-final" style="display:none;text-align:center;padding:1.5rem 0"><div class="final-score" id="tq-fs"></div><p class="final-msg" id="tq-fm"></p><button class="btn-r" onclick="tqRst()">Reiniciar quiz</button></div></div>`;
+  function renderQ(){if(cur>=qs.length){showFinal();return;}const q=qs[cur];answered=false;document.getElementById('tq-n').textContent=cur+1;document.getElementById('tq-q').textContent=q.q;['tq-ok','tq-er'].forEach(id=>document.getElementById(id).style.display='none');document.getElementById('tq-next').disabled=true;document.getElementById('tq-opts').innerHTML=q.opts.map((o,i)=>`<button class="tq-opt" onclick="tqAns(${i})">${String.fromCharCode(65+i)}. ${o}</button>`).join('');startTimer();}
+  function startTimer(){clearInterval(timer);timeLeft=TIME;updTimer();timer=setInterval(()=>{timeLeft--;updTimer();if(timeLeft<=0){clearInterval(timer);if(!answered)tqTimeout();}},1000);}
+  function updTimer(){document.getElementById('tq-t').textContent=timeLeft;const off=226.19*(1-timeLeft/TIME);document.getElementById('tq-ring').style.strokeDashoffset=off;document.getElementById('tq-ring').style.stroke=timeLeft>10?'#78BE20':timeLeft>5?'#FFA726':'#ef5350';}
+  function tqTimeout(){answered=true;const q=qs[cur];document.querySelectorAll('.tq-opt').forEach((b,i)=>{b.disabled=true;if(i===q.ans)b.classList.add('tq-c');});document.getElementById('tq-er').textContent=`Tiempo agotado. La respuesta correcta era la opción ${String.fromCharCode(65+q.ans)}.`;document.getElementById('tq-er').style.display='block';document.getElementById('tq-next').disabled=false;}
+  window.tqAns=i=>{if(answered)return;clearInterval(timer);answered=true;const q=qs[cur];document.querySelectorAll('.tq-opt').forEach((b,idx)=>{b.disabled=true;if(idx===q.ans)b.classList.add('tq-c');else if(idx===i&&i!==q.ans)b.classList.add('tq-w');});if(i===q.ans){score++;document.getElementById('tq-s').textContent=score;document.getElementById('tq-ok').textContent='✓ Correcto.';document.getElementById('tq-ok').style.display='block';}else{document.getElementById('tq-er').textContent=`✗ Incorrecto. La respuesta correcta era la opción ${String.fromCharCode(65+q.ans)}.`;document.getElementById('tq-er').style.display='block';}document.getElementById('tq-next').disabled=false;};
+  window.tqNext=()=>{cur++;renderQ();};
+  function showFinal(){clearInterval(timer);['tq-q','tq-opts'].forEach(id=>document.getElementById(id).style.display='none');document.querySelector('.timer-ring').style.display='none';document.getElementById('tq-next').style.display='none';['tq-ok','tq-er'].forEach(id=>document.getElementById(id).style.display='none');document.getElementById('tq-final').style.display='block';document.getElementById('tq-fs').textContent=`${score}/${qs.length}`;const pct=score/qs.length;const msgs=['Necesitas reforzar los contenidos de Semana 3.','Buen inicio. Continúa repasando el material.','Desempeño aceptable. Revisa los ítems incorrectos.','Muy buen dominio conceptual de Semana 3.','¡Excelente! Dominas la totalidad de los contenidos.'];document.getElementById('tq-fm').textContent=msgs[Math.min(Math.floor(pct*5),4)];}
+  window.tqRst=()=>{cur=0;score=0;['tq-q','tq-opts'].forEach(id=>document.getElementById(id).style.display='');document.querySelector('.timer-ring').style.display='';document.getElementById('tq-next').style.display='';document.getElementById('tq-final').style.display='none';document.getElementById('tq-s').textContent=0;renderQ();};
+  renderQ();
+})();
+</script>
+</body>
+</html>
